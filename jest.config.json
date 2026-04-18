@@ -1,0 +1,23 @@
+{
+  "preset": "ts-jest",
+  "testEnvironment": "node",
+  "roots": ["<rootDir>/jest"],
+  "testMatch": ["**/jest/**/*.test.ts"],
+  "collectCoverageFrom": [
+    "jest/**/*.ts",
+    "!jest/**/*.test.ts",
+    "!jest/**/index.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/jest/$1"
+  },
+  "setupFilesAfterEnv": ["<rootDir>/jest/setup.ts"],
+  "coverageThreshold": {
+    "global": {
+      "branches": 70,
+      "functions": 70,
+      "lines": 70,
+      "statements": 70
+    }
+  }
+}
