@@ -8,3 +8,7 @@ playwright-report/
 test-results/
 .DS_Store
 *.log
+
+# Keep test source trees TypeScript-only
+packages/**/*.js
+packages/**/*.d.ts
