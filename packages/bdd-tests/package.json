@@ -4,8 +4,8 @@
   "private": true,
   "description": "Isolated BDD testing workspace with Cucumber",
   "scripts": {
-    "bdd": "cucumber-js",
-    "bdd:watch": "cucumber-js --watch --parallel 1",
+    "bdd": "cucumber-js bdd/features/**/*.feature --require-module ts-node/register --require bdd/steps/**/*.ts --format progress-bar --format summary",
+    "bdd:watch": "cucumber-js bdd/features/**/*.feature --watch --parallel 1 --require-module ts-node/register --require bdd/steps/**/*.ts --format progress-bar --format summary",
     "type-check": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
