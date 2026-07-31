@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["ES2024"],
+    "types": ["jest", "node"]
+  },
+  "include": ["jest/**/*", "jest.config.json"],
+  "exclude": ["node_modules"]
+}

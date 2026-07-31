@@ -1,130 +1,122 @@
-# Test Automation Boilerplate
+# Test Automation Monorepo Boilerplate
 
-Professional testing boilerplate with **Jest** for unit testing and **Playwright** for end-to-end testing.
+Monorepo setup with fully separated testing stacks:
 
-## Project Structure
+- **Jest workspace** for unit tests
+- **Playwright workspace** for e2e/API tests
+
+This separation gives each test type its own package boundary, dependencies, scripts, and TypeScript config.
+
+## Monorepo Structure
 
 ```
-├── jest/                          # Unit tests
-│   ├── setup.ts                  # Jest configuration and hooks
-│   ├── utils/                    # Utility functions
-│   │   └── async.ts             # Async helpers and retries
-│   ├── helpers/                 # Test helpers
-│   │   └── response.ts          # Mock response builders
-│   └── services/                # Service implementations
-│       ├── user.service.ts      # Example service
-│       └── user.service.test.ts # Comprehensive test suite
-│
-├── playwright/                    # E2E tests
-│   ├── fixtures/                # Custom test fixtures
-│   │   └── test.ts             # Extended test with API context
-│   ├── pages/                   # Page Object Model
-│   │   ├── base.page.ts        # Base page class
-│   │   └── login.page.ts       # Example page object
-│   └── tests/                   # Test specifications
-│       ├── login.spec.ts       # UI test example
-│       └── api.spec.ts         # API test example
-│
-├── jest.config.json             # Jest configuration
-├── playwright.config.ts         # Playwright configuration
-├── tsconfig.json               # TypeScript configuration
-├── package.json                # Dependencies
-└── README.md                   # This file
+.
+├── package.json                       # Root workspace scripts + workspaces
+├── tsconfig.base.json                 # Shared TypeScript defaults
+├── tsconfig.json                      # TS project references
+├── packages/
+│   ├── jest-tests/
+│   │   ├── package.json               # Jest-only dependencies + scripts
+│   │   ├── tsconfig.json
+│   │   ├── jest.config.json
+│   │   └── jest/
+│   │       ├── setup.ts
+│   │       ├── helpers/
+│   │       │   └── response.ts
+│   │       ├── services/
+│   │       │   ├── user.service.ts
+│   │       │   └── user.service.test.ts
+│   │       └── utils/
+│   │           ├── async.ts
+│   │           ├── async.test.ts      # Added: async utility unit tests
+│   │           ├── validation.ts
+│   │           └── validation.test.ts
+│   └── playwright-tests/
+│       ├── package.json               # Playwright-only dependencies + scripts
+│       ├── tsconfig.json
+│       ├── playwright.config.ts
+│       └── playwright/
+│           ├── fixtures/
+│           │   └── test.ts
+│           ├── pages/
+│           │   ├── base.page.ts
+│           │   └── login.page.ts
+│           └── tests/
+│               ├── api.spec.ts
+│               ├── e2e.spec.ts
+│               └── login.spec.ts
+└── README.md
 ```
 
-## Setup
+## Install
 
-### Installation
+Install all workspace dependencies from root:
 
 ```bash
 npm install
 ```
 
-### TypeScript Compilation
+Install Playwright browsers:
 
 ```bash
+npm exec --workspace @boilerplate/playwright-tests playwright install
+```
+
+## Root Commands
+
+Run from repository root:
+
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+npm run test:debug
+
+npm run e2e
+npm run e2e:debug
+npm run e2e:ui
+npm run e2e:report
+
 npm run type-check
 ```
 
-## Running Tests
+## Workspace-Scoped Commands
 
-### Jest (Unit Tests)
-
-```bash
-npm test                # Run all tests
-npm run test:watch    # Watch mode
-npm run test:coverage # With coverage report
-npm run test:debug    # Debug mode
-```
-
-### Playwright (E2E Tests)
+Run commands directly per workspace:
 
 ```bash
-npm run e2e           # Run all tests
-npm run e2e:debug     # Debug mode
-npm run e2e:ui        # UI mode
-npm run e2e:report    # View report
+# Jest workspace
+npm run test --workspace @boilerplate/jest-tests
+
+# Playwright workspace
+npm run e2e --workspace @boilerplate/playwright-tests
 ```
 
-## Key Features
+## Unit Testing Coverage Included
 
-### Jest
+Jest workspace currently covers:
 
-- **TypeScript support** with ts-jest
-- **Path aliases** (`@/`) for cleaner imports
-- **Coverage thresholds** (70% minimum)
-- **Test utilities** for async operations and mocking
-- **Comprehensive examples** with real service testing
+- `user.service.test.ts` for CRUD-style service behavior
+- `validation.test.ts` for validation engine/rules
+- `async.test.ts` for async helpers (`delay`, `createMockData`, `asyncRetry`)
 
-### Playwright
+## Environment Notes
 
-- **Page Object Model** for maintainable tests
-- **Custom fixtures** with API context
-- **Cross-browser testing** (Chrome, Firefox, Safari)
-- **HTML reports** with screenshots on failure
-- **Automatic retries** in CI environment
-- **Debug and UI modes** for development
-
-## Configuration
-
-### Environment Variables
-
-Set `API_BASE_URL` for API testing:
+For API tests, set:
 
 ```bash
 export API_BASE_URL=http://localhost:3000/api
 ```
 
-### Coverage Thresholds
+For UI/e2e tests, ensure your app is already running at:
 
-Adjust in `jest.config.json`:
-
-```json
-"coverageThreshold": {
-  "global": {
-    "branches": 70,
-    "functions": 70,
-    "lines": 70,
-    "statements": 70
-  }
-}
+```bash
+http://localhost:3000
 ```
 
-## Best Practices
+## Why This Is Cleaner
 
-1. **Page Objects** - Encapsulate page interactions
-2. **Fixtures** - Reuse common test setup
-3. **Test Isolation** - Each test is independent
-4. **Descriptive Names** - Clear test intent
-5. **Error Handling** - Validate both success and failure paths
-6. **Type Safety** - Leverage TypeScript for reliability
-
-## CI/CD Integration
-
-Tests automatically adjust for CI environments:
-
-- Retry failed tests (2 retries in CI)
-- Single worker mode in CI
-- Reuse server if not in CI
-
-See `playwright.config.ts` and `jest.config.json` for details.
+- Clear ownership of dependencies per test stack
+- Safer upgrades (Jest and Playwright can evolve independently)
+- Better CI targeting (`workspace`-scoped jobs)
+- Reduced config coupling between unit and e2e layers

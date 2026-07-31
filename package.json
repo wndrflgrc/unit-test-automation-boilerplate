@@ -1,26 +1,23 @@
 {
   "name": "test-automation-boilerplate",
   "version": "1.0.0",
-  "description": "Professional Playwright and Jest testing boilerplate",
+  "private": true,
+  "description": "Monorepo boilerplate with isolated Jest and Playwright workspaces",
   "author": "",
   "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "test:debug": "node --inspect-brk node_modules/.bin/jest --runInBand",
-    "e2e": "playwright test",
-    "e2e:debug": "playwright test --debug",
-    "e2e:ui": "playwright test --ui",
-    "e2e:report": "playwright show-report",
-    "type-check": "tsc --noEmit"
+    "test": "npm run test --workspace @boilerplate/jest-tests",
+    "test:watch": "npm run test:watch --workspace @boilerplate/jest-tests",
+    "test:coverage": "npm run test:coverage --workspace @boilerplate/jest-tests",
+    "test:debug": "npm run test:debug --workspace @boilerplate/jest-tests",
+    "e2e": "npm run e2e --workspace @boilerplate/playwright-tests",
+    "e2e:debug": "npm run e2e:debug --workspace @boilerplate/playwright-tests",
+    "e2e:ui": "npm run e2e:ui --workspace @boilerplate/playwright-tests",
+    "e2e:report": "npm run e2e:report --workspace @boilerplate/playwright-tests",
+    "type-check": "npm run type-check --workspaces"
   },
-  "devDependencies": {
-    "@playwright/test": "^1.46.0",
-    "@types/jest": "^29.5.12",
-    "@types/node": "^20.14.0",
-    "jest": "^29.7.0",
-    "ts-jest": "^29.1.4",
-    "typescript": "^5.4.5"
-  }
+  "devDependencies": {}
 }

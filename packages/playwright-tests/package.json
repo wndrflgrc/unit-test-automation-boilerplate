@@ -1,0 +1,18 @@
+{
+  "name": "@boilerplate/playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Playwright e2e and API testing workspace",
+  "scripts": {
+    "e2e": "playwright test",
+    "e2e:debug": "playwright test --debug",
+    "e2e:ui": "playwright test --ui",
+    "e2e:report": "playwright show-report",
+    "type-check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.46.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.4.5"
+  }
+}
