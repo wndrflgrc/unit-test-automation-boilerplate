@@ -17,6 +17,8 @@
     "e2e:debug": "npm run e2e:debug --workspace @boilerplate/playwright-tests",
     "e2e:ui": "npm run e2e:ui --workspace @boilerplate/playwright-tests",
     "e2e:report": "npm run e2e:report --workspace @boilerplate/playwright-tests",
+    "bdd": "npm run bdd --workspace @boilerplate/bdd-tests",
+    "bdd:watch": "npm run bdd:watch --workspace @boilerplate/bdd-tests",
     "type-check": "npm run type-check --workspaces"
   },
   "devDependencies": {}

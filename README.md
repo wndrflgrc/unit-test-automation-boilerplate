@@ -4,6 +4,7 @@ Monorepo setup with fully separated testing stacks:
 
 - **Jest workspace** for unit tests
 - **Playwright workspace** for e2e/API tests
+- **BDD workspace** for behavior-driven scenarios with Cucumber
 
 This separation gives each test type its own package boundary, dependencies, scripts, and TypeScript config.
 
@@ -45,6 +46,15 @@ This separation gives each test type its own package boundary, dependencies, scr
 │               ├── api.spec.ts
 │               ├── e2e.spec.ts
 │               └── login.spec.ts
+│   └── bdd-tests/
+│       ├── package.json               # Cucumber-only dependencies + scripts
+│       ├── tsconfig.json
+│       ├── cucumber.js
+│       └── bdd/
+│           ├── features/
+│           │   └── calculator.feature
+│           └── steps/
+│               └── calculator.steps.ts
 └── README.md
 ```
 
@@ -77,6 +87,9 @@ npm run e2e:debug
 npm run e2e:ui
 npm run e2e:report
 
+npm run bdd
+npm run bdd:watch
+
 npm run type-check
 ```
 
@@ -90,6 +103,9 @@ npm run test --workspace @boilerplate/jest-tests
 
 # Playwright workspace
 npm run e2e --workspace @boilerplate/playwright-tests
+
+# BDD workspace
+npm run bdd --workspace @boilerplate/bdd-tests
 ```
 
 ## Unit Testing Coverage Included
@@ -99,6 +115,11 @@ Jest workspace currently covers:
 - `user.service.test.ts` for CRUD-style service behavior
 - `validation.test.ts` for validation engine/rules
 - `async.test.ts` for async helpers (`delay`, `createMockData`, `asyncRetry`)
+
+BDD workspace includes:
+
+- `calculator.feature` as a sample Gherkin scenario
+- `calculator.steps.ts` as a TypeScript step-definition example
 
 ## Environment Notes
 

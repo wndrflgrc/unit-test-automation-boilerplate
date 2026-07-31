@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["ES2024"],
+    "types": ["node"]
+  },
+  "include": ["bdd/**/*.ts"],
+  "exclude": ["node_modules"]
+}
