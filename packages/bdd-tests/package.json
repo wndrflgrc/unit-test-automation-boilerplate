@@ -1,0 +1,17 @@
+{
+  "name": "@boilerplate/bdd-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated BDD testing workspace with Cucumber",
+  "scripts": {
+    "bdd": "cucumber-js",
+    "bdd:watch": "cucumber-js --watch --parallel 1",
+    "type-check": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.1",
+    "@types/node": "^20.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
